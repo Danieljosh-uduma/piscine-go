@@ -1,4 +1,4 @@
 #!/bin/bash
 
-COUNT=$(find . -type f | wc -l)
+COUNT=$(find . -type f -o -type d | wc -l)
 echo $((COUNT + 1))
