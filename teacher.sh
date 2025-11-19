@@ -1,9 +1,9 @@
 #!/bin/bash
 
-CRITICAL_INTERVIEW=$(find mystery/interviews/ -name "interview-699607" | grep -oE '[0-9]+' | head -n 1)
+CRITICAL_INTERVIEW=$(grep -H "license" mystery/interviews/* | grep "L337" | cut -f1 -d ":" | rev | cut -f1 -d "-" | rev)
 
-echo $CRITICAL_INTERVIEW
+echo  $CRITICAL_INTERVIEW
 
-head mystery/interviews/interview-699607
+head mystery/interviews/interview-$CRITICAL_INTERVIEW
 
 echo $MAIN_SUSPECT
