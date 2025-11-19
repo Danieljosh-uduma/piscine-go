@@ -1,11 +1,10 @@
-package main 
+package main
 
 import "github.com/01-edu/z01"
 
 func main() {
-	var alphabet = []rune("abcdefghijklmnopqrstuvwxyz")
-	for i:=0; i < len(alphabet); i++ {
+	alphabet := []rune("abcdefghijklmnopqrstuvwxyz")
+	for i := 0; i < len(alphabet); i++ {
 		z01.PrintRune(alphabet[i])
 	}
-
 }
