@@ -5,9 +5,11 @@ import (
 )
 
 func main() {
-	alphabet := []rune("abcdefghijklmnopqrstuvwxyz")
-	for i := 0; i < len(alphabet); i++ {
-		z01.PrintRune(alphabet[i])
+	// alphabet := []rune("abcdefghijklmnopqrstuvwxyz")
+
+
+	for i := 'a'; i <= 'z'; i++ {
+		z01.PrintRune(i)
 	}
 	z01.PrintRune('\n')
 }
