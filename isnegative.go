@@ -1,12 +1,12 @@
 // package piscinego
 package piscine
 
-func IsNegative(nb int) string {
-	var negative string
+import "github.com/01-edu/z01"
+
+func IsNegative(nb int) {
 	if nb > 0 {
-		negative = "F\n"
+		z01.PrintRune('F')
 	} else {
-		negative = "T\n"
+		z01.PrintRune('T')
 	}
-	return negative
 }
