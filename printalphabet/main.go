@@ -9,4 +9,5 @@ func main() {
 	for i := 0; i < len(alphabet); i++ {
 		z01.PrintRune(alphabet[i])
 	}
+	z01.PrintRune('\n')
 }
