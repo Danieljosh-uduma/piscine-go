@@ -1,9 +1,9 @@
 #!/bin/bash
 
-CRITICAL_INTERVIEW=$(head -n 179 training/mystery/streets/Buckingham_Place | tail -n 1 | grep -oE '[0-9]+' | head -n 1)
+CRITICAL_INTERVIEW=$(find the-final-cl-test/mystery/interviews/ -name "interview-699607" | grep -oE '[0-9]+' | head -n 1)
 
 echo $CRITICAL_INTERVIEW
 
-head training/mystery/interviews/interview-$CRITICAL_INTERVIEW
+head the-final-cl-test/mystery/interviews/interview-699607
 
 echo $MAIN_SUSPECT
