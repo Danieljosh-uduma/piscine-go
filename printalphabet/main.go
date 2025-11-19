@@ -7,7 +7,6 @@ import (
 func main() {
 	// alphabet := []rune("abcdefghijklmnopqrstuvwxyz")
 
-
 	for i := 'a'; i <= 'z'; i++ {
 		z01.PrintRune(i)
 	}
