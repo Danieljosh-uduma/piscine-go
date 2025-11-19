@@ -4,6 +4,6 @@ CRITICAL_INTERVIEW=$(grep -H "license" interviews/* | grep "L337" | cut -f1 -d "
 
 echo  $CRITICAL_INTERVIEW
 
-head mystery/interviews/interview-$CRITICAL_INTERVIEW
+head interviews/interview-$CRITICAL_INTERVIEW
 
 echo $MAIN_SUSPECT
