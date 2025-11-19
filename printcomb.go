@@ -1,0 +1,21 @@
+package piscine
+
+import "github.com/01-edu/z01"
+
+func PrintComb() {
+	first := true
+	for i := 0; i < 7; i++ {
+	 for j := i + 1; j < 8; j++ {
+		for k := j + 1; k < 9; k++ {
+			if !first {
+				z01.PrintRune(',')
+			}
+			z01.PrintRune('i')
+			z01.PrintRune('j')
+			z01.PrintRune('k')
+			first = false
+		} 
+	 }
+	}
+	z01.PrintRune('\n')
+}
