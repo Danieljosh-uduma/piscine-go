@@ -14,7 +14,7 @@ func PrintComb() {
 				z01.PrintRune('j')
 				z01.PrintRune('k')
 				first = false
-			} 
+			}
 		}
 	}
 	z01.PrintRune('\n')
