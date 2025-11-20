@@ -7,7 +7,7 @@ func PrintComb2() {
 	for i := '0'; i <= '9'; i++ {
 		for j := '0'; j <= '9'; j++ {
 			for k := '0'; k <= '9'; k++ {
-				for l := j + 1; l <= '9'; l++ {
+				for l := '0'; l <= '9'; l++ {
 					if !first {
 						z01.PrintRune(',')
 						z01.PrintRune(' ')
