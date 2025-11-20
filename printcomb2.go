@@ -8,6 +8,9 @@ func PrintComb2() {
 		for j := '0'; j <= '9'; j++ {
 			for k := '0'; k <= '9'; k++ {
 				for l := '0'; l <= '9'; l++ {
+					if i > k || (i == k && j >= l) {
+						continue
+					}
 					if !first {
 						z01.PrintRune(',')
 						z01.PrintRune(' ')
@@ -18,6 +21,9 @@ func PrintComb2() {
 					z01.PrintRune(k)
 					z01.PrintRune(l)
 					first = false
+					if l == '9' {
+						
+					}
 				}
 			}
 		}
