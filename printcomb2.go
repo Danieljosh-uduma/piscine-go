@@ -8,8 +8,8 @@ func PrintComb2() {
 		for j := '0'; j <= '9'; j++ {
 			for k := '0'; k <= '9'; k++ {
 				for l := '0'; l <= '9'; l++ {
-					num1 := int(i-'0')*10 + int(j)
-					num2 := int(k-'0')*10 + int(l)
+					num1 := int(i-'0')*10 + int(j-'0')
+					num2 := int(k-'0')*10 + int(l-'0')
 
 					if num1 < num2 {
 						if !first {
