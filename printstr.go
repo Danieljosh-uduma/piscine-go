@@ -6,6 +6,6 @@ func PrintStr(s string) {
 	words := []rune{}
 
 	for _, r := range words {
-		z01.PrintRune(r)
+		z01.PrintRune(rune(r))
 	}
 }
