@@ -19,9 +19,7 @@ func PrintNbr(n int) {
 		digits = append(digits, rune(num))
 		n /= 10
 	}
-
 	for i := len(digits) - 1; i >= 0; i-- {
 		z01.PrintRune(digits[i])
 	}
-	z01.PrintRune('\n')
 }
