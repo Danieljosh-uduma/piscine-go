@@ -42,6 +42,6 @@ func PrintNbr(n int) {
 		n /= 10
 	}
 	for i := len(digits) - 1; i >= 0; i-- {
-		z01.PrintRune('0'+digits[i])
+		z01.PrintRune('0' + digits[i])
 	}
 }
