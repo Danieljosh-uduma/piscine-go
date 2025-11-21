@@ -3,9 +3,9 @@ package piscine
 import "github.com/01-edu/z01"
 
 func PrintStr(s string) {
-	words := []byte{}
+	words := []rune(s)
 
-	for _, r := range words {
-		z01.PrintRune(rune(r))
+	for i := 0; i < len(words); i++ {
+		z01.PrintRune(words[i])
 	}
 }
