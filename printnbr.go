@@ -11,6 +11,7 @@ func PrintNbr(n int) {
 		z01.PrintRune('2')
 		z01.PrintRune('2')
 		z01.PrintRune('3')
+		z01.PrintRune('3')
 		z01.PrintRune('7')
 		z01.PrintRune('2')
 		z01.PrintRune('0')
