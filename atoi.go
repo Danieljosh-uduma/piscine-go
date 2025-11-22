@@ -6,6 +6,12 @@ func Atoi(s string) int {
 	base := 1
 
 	for i := len(digits) - 1; i >= 0; i-- {
+		if digits[i] == 43 && digits[i+1] == 43 {
+			return 0
+		}
+		if digits[i] == 45 && digits[i+1] == 45 {
+			return 0
+		}
 		if digits[i] == 43 || digits[i] == 45 {
 			continue
 		}
@@ -16,11 +22,11 @@ func Atoi(s string) int {
 	for i := len(digits) - 1; i >= 0; i-- {
 		if digits[i] == 43 {
 			number *= +1
-			break
+			continue
 		}
 		if digits[i] == 45 {
 			number *= -1
-			break
+			continue
 		}
 		number += (int(digits[i] - 48)) * base
 		base *= 10
