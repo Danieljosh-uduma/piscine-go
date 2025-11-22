@@ -1,13 +1,10 @@
 package piscine
 
-import "fmt"
-
 func Atoi(s string) int {
 	digits := []rune(s)
 	number := 0
 	base := 1
 
-	fmt.Println(digits[0])
 	for i := len(digits) - 1; i >= 0; i-- {
 		if digits[i] == 43 || digits[i] == 45 {
 			continue
