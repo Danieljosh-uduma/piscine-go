@@ -16,11 +16,11 @@ func Atoi(s string) int {
 	for i := len(digits) - 1; i >= 0; i-- {
 		if digits[i] == 43 {
 			number *= +1
-			continue
+			break
 		}
 		if digits[i] == 45 {
 			number *= -1
-			continue
+			break
 		}
 		number += (int(digits[i] - 48)) * base
 		base *= 10
