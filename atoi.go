@@ -4,7 +4,7 @@ func Atoi(s string) int {
 	digits := []rune(s)
 	number := 0
 	base := 1
-	count := 0
+	count := 1
 
 	for i := len(digits) - 1; i >= 0; i-- {
 		if count >= 2 {
