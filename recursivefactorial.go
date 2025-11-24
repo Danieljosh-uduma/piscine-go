@@ -1,18 +1,10 @@
 package piscine
 
-func RecursiveFactorial(nb int) int {
-	if nb < 0 {
+func RecursiveFactorial(arg int) int {
+	if arg < 0 || arg > 20 {
 		return 0
-	}
-	if nb == 0 || nb == 1 {
+	} else if arg == 0 {
 		return 1
 	}
-	prev := RecursiveFactorial(nb - 1)
-	if prev == 0 {
-		return 0
-	}
-	if prev > (prev*nb)/nb {
-		return 0
-	}
-	return prev * nb
+	return arg * RecursiveFactorial(arg-1)
 }
