@@ -8,7 +8,7 @@ func IterativeFactorial(nb int) int {
 		return 1
 	}
 	fact := 1
-	for i:= nb; i > 0; i-- {
+	for i := nb; i > 0; i-- {
 		fact *= i
 	}
 	return fact
