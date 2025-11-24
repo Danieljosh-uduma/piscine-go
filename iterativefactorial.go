@@ -9,6 +9,9 @@ func IterativeFactorial(nb int) int {
 	}
 	fact := 1
 	for i := 2; i <= nb; i++ {
+		if fact > fact*i/i {
+			return 0
+		}
 		fact *= i
 	}
 	return fact
