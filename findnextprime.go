@@ -6,20 +6,22 @@ func FindNextPrime(nb int) int {
 	}
 	if nb%2 == 0 {
 		nb++
+	} else {
+		nb += 2
 	}
 	for {
-		prime := true
-		if nb%3 != 0 {
+		isPrime := true
+		if nb%3 == 0 {
+			isPrime = false
+		} else {
 			for i := 5; i*i <= nb; i += 6 {
 				if nb%i == 0 || nb%(i+2) == 0 {
-					prime = false
+					isPrime = false
 					break
 				}
 			}
-		} else {
-			prime = false
 		}
-		if prime {
+		if isPrime {
 			return nb
 		}
 		nb += 2
