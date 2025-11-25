@@ -1,8 +1,10 @@
 package piscine
 
 func IsUpper(s string) bool {
-	for _, r := range s {
-		if r >= 'A' && r <= 'Z' {
+	runes := []rune(s)
+
+	for i := 0; i < len(runes); i++ {
+		if runes[i] >= 'A' && runes[i] <= 'Z' {
 			return true
 		}
 	}
