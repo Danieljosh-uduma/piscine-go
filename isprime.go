@@ -4,7 +4,7 @@ func IsPrime(nb int) bool {
 	if nb <= 1 {
 		return false
 	}
-	if nb < 3 {
+	if nb <= 3 {
 		return true
 	}
 	if nb%2 == 0 || nb%3 == 0 {
