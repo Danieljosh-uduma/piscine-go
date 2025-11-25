@@ -4,26 +4,29 @@ func FindNextPrime(nb int) int {
 	if nb <= 2 {
 		return 2
 	}
-	if nb%2 == 0 {
-		nb++
-	} else {
-		nb += 2
+
+	n := nb
+	if n%2 == 0 {
+		n++
 	}
+
 	for {
-		isPrime := true
-		if nb%3 == 0 {
-			isPrime = false
+		prime := true
+		if n%3 == 0 {
+			prime = false
 		} else {
-			for i := 5; i*i <= nb; i += 6 {
-				if nb%i == 0 || nb%(i+2) == 0 {
-					isPrime = false
+			i := 5
+			for i*i <= n {
+				if n%i == 0 || n%(i+2) == 0 {
+					prime = false
 					break
 				}
+				i += 6
 			}
 		}
-		if isPrime {
-			return nb
+		if prime {
+			return n
 		}
-		nb += 2
+		n += 2
 	}
 }
