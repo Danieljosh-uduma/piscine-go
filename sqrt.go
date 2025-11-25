@@ -7,7 +7,7 @@ func Sqrt(nb int) int {
 		return nb
 	}
 
-	for i := 2; i*i < nb; i++ {
+	for i := 2; i*i <= nb; i++ {
 		if i*i == nb {
 			return i
 		}
