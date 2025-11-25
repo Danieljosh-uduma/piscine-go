@@ -1,32 +1,31 @@
 package piscine
 
-func FindNextPrime(nb int) int {
+func NextPrime(nb int) int {
 	if nb <= 2 {
 		return 2
 	}
-
-	n := nb
-	if n%2 == 0 {
-		n++
+	if nb%2 == 0 {
+		nb++
 	}
-
 	for {
-		prime := true
-		if n%3 == 0 {
-			prime = false
+		isPrime := true
+		if nb%2 == 0 {
+			isPrime = false
+		} else if nb%3 == 0 {
+			isPrime = (nb == 3)
 		} else {
 			i := 5
-			for i*i <= n {
-				if n%i == 0 || n%(i+2) == 0 {
-					prime = false
+			for i*i <= nb {
+				if nb%i == 0 || nb%(i+2) == 0 {
+					isPrime = false
 					break
 				}
 				i += 6
 			}
 		}
-		if prime {
-			return n
+		if isPrime {
+			return nb
 		}
-		n += 2
+		nb += 2
 	}
 }
