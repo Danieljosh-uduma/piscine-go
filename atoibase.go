@@ -39,7 +39,7 @@ func AtoiBase(s string, base string) int {
 		if digit, exists := val[c]; exists {
 			result = result*baseLen + digit
 		} else {
-			break 
+			break
 		}
 		i++
 	}
