@@ -3,7 +3,8 @@ package main
 import "github.com/01-edu/z01"
 
 func main() {
-	name := os.Args[0]
+	arguments := os.Args
+	name := arguments[0]
 
 	i := len(name)
 	for i > 0 && name[i-1] != '/' {
