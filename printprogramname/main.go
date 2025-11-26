@@ -9,7 +9,7 @@ import (
 func main() {
 	statement := os.Args[0]
 
-	var startIndex int
+	startIndex := -1
 
 	for idx, r := range statement {
 		if r == '/' {
