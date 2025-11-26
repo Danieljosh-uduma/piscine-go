@@ -3,22 +3,20 @@ package main
 import "github.com/01-edu/z01"
 
 func main() {
-	args := os.Args
-	name := args[0]
-	i := 0
+	name := os.Args[0]
 
-	// Skip everything before this is ignored by norm, but keeps os.Args[0] valid
-	for i < len(name) && name[i] != 0 {
-		if name[i] == '/' {
-			name = name[i+1:]
-			i = 0
-			continue
-		}
+	// Find the position after the last '/'
+	i := len(name) - 1
+	for i >= 0 && name[i] != '/' {
+		i--
+	}
+	i++ // now i is the start of the actual program name
+
+	// Print the name
+	for i < len(name) {
+		z01.PrintRune(rune(name[i]))
 		i++
 	}
 
-	for _, c := range name {
-		z01.PrintRune(c)
-	}
 	z01.PrintRune('\n')
 }
