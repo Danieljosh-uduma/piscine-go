@@ -15,5 +15,4 @@ func main() {
 	for _, c := range name {
 		z01.PrintRune(c)
 	}
-	z01.PrintRune('\n')
 }
