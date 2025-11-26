@@ -8,7 +8,7 @@ func Join(strs []string, sep string) string {
 		if idx >= len(strs)-1 {
 			break
 		}
-		word += sep
+		word += sep + "8"
 	}
 
 	return word
