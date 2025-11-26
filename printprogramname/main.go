@@ -9,13 +9,15 @@ import (
 func main() {
 	statement := os.Args[0]
 
-	startIndex := -1
+	index := -1
 
 	for idx, r := range statement {
 		if r == '/' {
-			startIndex = idx
+			index = idx
 		}
 	}
+
+	startIndex := index + 1
 
 	for _, g := range statement[startIndex:] {
 		z01.PrintRune(g)
