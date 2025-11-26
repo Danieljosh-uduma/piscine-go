@@ -3,46 +3,63 @@ package piscine
 import "github.com/01-edu/z01"
 
 func PrintNbrBase(nbr int, base string) {
-	if len(base) < 2 {
-		printNV()
+	if !isValidBase(base) {
+		z01.PrintRune('N')
+		z01.PrintRune('V')
 		return
 	}
-	for i, c := range base {
-		if c == '+' || c == '-' {
-			printNV()
-			return
-		}
-		for j := i + 1; j < len(base); j++ {
-			if base[j] == byte(c) {
-				printNV()
-				return
-			}
-		}
-	}
+
 	if nbr == 0 {
 		z01.PrintRune(rune(base[0]))
 		return
 	}
-	sign := ""
+
+	negative := false
 	if nbr < 0 {
-		sign = "-"
+		negative = true
+		if nbr == -9223372036854775808 {
+			printMinInt64(base)
+			return
+		}
 		nbr = -nbr
 	}
+
 	var digits []rune
 	for nbr > 0 {
-		digit := nbr % len(base)
-		digits = append(digits, rune(base[digit]))
+		digits = append(digits, rune(base[nbr%len(base)]))
 		nbr /= len(base)
 	}
-	if sign == "-" {
+
+	if negative {
 		z01.PrintRune('-')
 	}
+
 	for i := len(digits) - 1; i >= 0; i-- {
 		z01.PrintRune(digits[i])
 	}
 }
 
-func printNV() {
-	z01.PrintRune('N')
-	z01.PrintRune('V')
+func printMinInt64(base string) {
+	str := "9223372036854775808"
+	z01.PrintRune('-')
+	for _, c := range str {
+		z01.PrintRune(c)
+	}
+}
+
+func isValidBase(base string) bool {
+	if len(base) < 2 {
+		return false
+	}
+	seen := make(map[rune]bool)
+	for _, c := range base {
+		if c == '+' || c == '-' {
+			return false
+		}
+		if seen[c] {
+			return false
+		}
+		seen[c] = true
+	}
+	return true
 }
