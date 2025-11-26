@@ -6,7 +6,7 @@ func TrimAtoi(s string) int {
 	value := 0
 
 	for i := 0; i < len(s); i++ {
-		if s[i] <= 32 || s[i] > 126 {
+		if s[i] < 32 || s[i] > 126 {
 			return 0
 		}
 		if (s[i] == '+' || s[i] == '-') && len(nums) == 0 {
@@ -24,7 +24,7 @@ func TrimAtoi(s string) int {
 		if nums[i] == '+' {
 			continue
 		}
-		value += int(nums[i]-48) * base
+		value += int(nums[i]-'0') * base
 		base *= 10
 	}
 	return value
