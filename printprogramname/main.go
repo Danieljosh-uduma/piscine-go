@@ -7,17 +7,18 @@ import (
 )
 
 func main() {
-	arguments := os.Args
-	name := arguments[0]
+	statement := os.Args[0]
 
-	i := len(name)
-	for i > 0 && name[i-1] != '/' {
-		i--
+	var startIndex int
+
+	for idx, r := range statement {
+		if r == '/' {
+			startIndex = idx
+		}
 	}
 
-	for i < len(name) {
-		z01.PrintRune(rune(name[i]))
-		i++
+	for _, g := range statement[startIndex:] {
+		z01.PrintRune(g)
 	}
 	z01.PrintRune('\n')
 }
