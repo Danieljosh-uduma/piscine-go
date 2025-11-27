@@ -8,6 +8,10 @@ import (
 
 func main() {
 	argument := os.Args
+	if len(argument) < 1 {
+		z01.PrintRune('\n')
+		return
+	}
 	params := argument[1:]
 	upper := false
 
