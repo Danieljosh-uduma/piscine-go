@@ -40,6 +40,7 @@ func printText(params []rune) {
 	for i := 0; i < len(params); i++ {
 		z01.PrintRune(params[i])
 	}
+	z01.PrintRune('\n')
 }
 
 func basicAtoi(s string) rune {
