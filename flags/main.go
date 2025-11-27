@@ -17,26 +17,22 @@ func main() {
 	for i < len(args) {
 		arg := args[i]
 
-		// --order / -o
 		if arg == "--order" || arg == "-o" {
 			order = true
 			i++
 			continue
 		}
 
-		// --insert=xyz   or   -i=xyz
 		if isPrefix(arg, "--insert=") {
-			insert = arg[9:] // everything after "--insert="
+			insert = arg[9:]
 			i++
 			continue
 		}
 		if isPrefix(arg, "-i=") {
-			insert = arg[3:] // everything after "-i="
+			insert = arg[3:]
 			i++
 			continue
 		}
-
-		// --insert xyz   or   -i xyz
 		if arg == "--insert" || arg == "-i" {
 			i++
 			if i < len(args) {
@@ -46,30 +42,27 @@ func main() {
 			continue
 		}
 
-		// the first non-flag argument is the main text
-		if text == "" {
-			text = arg
+		if text != "" {
+			text += " "
 		}
+		text += arg
+
 		i++
 	}
 
 	if text == "" {
-		return // nothing to print → silent exit 0
+		return
 	}
 
 	if order {
 		text = sortString(text)
 	}
 	if insert != "" {
-		text = text + insert
+		text += insert
 	}
 
-	writeString(text)
-	writeString("\n")
+	writeString(text + "\n")
 }
-
-// ------------------------------------------------------------
-// Helper functions (only rune/byte manipulation – no strings pkg)
 
 func hasFlag(args []string, flag string) bool {
 	for _, a := range args {
@@ -117,5 +110,5 @@ func printHelp() {
   -o
 	 This flag will behave like a boolean, if it is called it will order the argument.
 `
-	writeString(help)
+	writeString(help + "\n")
 }
