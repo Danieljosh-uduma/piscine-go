@@ -4,7 +4,8 @@ import "os"
 
 func main() {
 	args := os.Args[1:]
-	if len(args) == 0 || hasFlag(args, "--help") || hasFlag(args, "-h") {
+
+	if len(args) == 0 || hasArg(args, "--help") || hasArg(args, "-h") {
 		printHelp()
 		return
 	}
@@ -23,16 +24,17 @@ func main() {
 			continue
 		}
 
-		if isPrefix(arg, "--insert=") {
+		if hasPrefix(arg, "--insert=") {
 			insert = arg[9:]
 			i++
 			continue
 		}
-		if isPrefix(arg, "-i=") {
+		if hasPrefix(arg, "-i=") {
 			insert = arg[3:]
 			i++
 			continue
 		}
+
 		if arg == "--insert" || arg == "-i" {
 			i++
 			if i < len(args) {
@@ -46,12 +48,11 @@ func main() {
 			text += " "
 		}
 		text += arg
-
 		i++
 	}
 
 	if text == "" {
-		return
+		return 
 	}
 
 	if order {
@@ -64,16 +65,16 @@ func main() {
 	writeString(text + "\n")
 }
 
-func hasFlag(args []string, flag string) bool {
+func hasArg(args []string, target string) bool {
 	for _, a := range args {
-		if a == flag {
+		if a == target {
 			return true
 		}
 	}
 	return false
 }
 
-func isPrefix(s, prefix string) bool {
+func hasPrefix(s, prefix string) bool {
 	if len(s) < len(prefix) {
 		return false
 	}
