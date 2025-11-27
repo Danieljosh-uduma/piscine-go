@@ -1,81 +1,12 @@
 package main
 
-import "os"
-
-func main() {
-	args := os.Args[1:]
-
-	if len(args) == 0 || hasArg(args, "--help") || hasArg(args, "-h") {
-		printHelp()
-		return
-	}
-
-	insert := ""
-	order := false
-	text := ""
-
-	i := 0
-	for i < len(args) {
-		arg := args[i]
-
-		if arg == "--order" || arg == "-o" {
-			order = true
-			i++
-			continue
-		}
-
-		if hasPrefix(arg, "--insert=") {
-			insert = arg[9:]
-			i++
-			continue
-		}
-		if hasPrefix(arg, "-i=") {
-			insert = arg[3:]
-			i++
-			continue
-		}
-
-		if arg == "--insert" || arg == "-i" {
-			i++
-			if i < len(args) {
-				insert = args[i]
-				i++
-			}
-			continue
-		}
-
-		if text != "" {
-			text += " "
-		}
-		text += arg
-		i++
-	}
-
-	if text == "" {
-		return
-	}
-
-	if order {
-		text = sortString(text)
-	}
-	if insert != "" {
-		text += insert
-	}
-
-	writeString(text + "\n")
-}
-
-func hasArg(args []string, target string) bool {
-	for _, a := range args {
-		if a == target {
-			return true
-		}
-	}
-	return false
-}
+import (
+	"fmt"
+	"os"
+)
 
 func hasPrefix(s, prefix string) bool {
-	if len(s) < len(prefix) {
+	if len(prefix) > len(s) {
 		return false
 	}
 	for i := 0; i < len(prefix); i++ {
@@ -86,11 +17,19 @@ func hasPrefix(s, prefix string) bool {
 	return true
 }
 
+func printHelp() {
+	fmt.Println("--insert")
+	fmt.Println("  -i")
+	fmt.Println("\t This flag inserts the string into the string passed as argument.")
+	fmt.Println("--order")
+	fmt.Println("  -o")
+	fmt.Println("\t This flag will behave like a boolean, if it is called it will order the argument.")
+}
+
 func sortString(s string) string {
 	r := []rune(s)
-	n := len(r)
-	for i := 0; i < n-1; i++ {
-		for j := 0; j < n-1-i; j++ {
+	for i := 0; i < len(r)-1; i++ {
+		for j := 0; j < len(r)-1-i; j++ {
 			if r[j] > r[j+1] {
 				r[j], r[j+1] = r[j+1], r[j]
 			}
@@ -99,17 +38,44 @@ func sortString(s string) string {
 	return string(r)
 }
 
-func writeString(s string) {
-	os.Stdout.Write([]byte(s))
-}
+func main() {
+	args := os.Args[1:]
 
-func printHelp() {
-	help := `--insert
-  -i
-	 This flag inserts the string into the string passed as argument.
---order
-  -o
-	 This flag will behave like a boolean, if it is called it will order the argument.
-`
-	writeString(help + "\n")
+	var insertVal string
+	orderFlag := false
+	helpFlag := false
+	baseStr := ""
+
+	for _, arg := range args {
+		switch {
+		case arg == "--help" || arg == "-h":
+			helpFlag = true
+		case arg == "--order" || arg == "-o":
+			orderFlag = true
+		case hasPrefix(arg, "--insert="):
+			insertVal = arg[len("--insert="):]
+		case hasPrefix(arg, "-i="):
+			insertVal = arg[len("-i="):]
+		default:
+			if baseStr == "" {
+				baseStr = arg
+			}
+		}
+	}
+
+	if helpFlag || len(args) == 0 {
+		printHelp()
+		return
+	}
+
+	finalStr := baseStr
+	if insertVal != "" {
+		finalStr += insertVal
+	}
+
+	if orderFlag {
+		finalStr = sortString(finalStr)
+	}
+
+	fmt.Println(finalStr)
 }
