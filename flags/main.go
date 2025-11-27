@@ -1,70 +1,83 @@
 package main
 
-import (
-	"os"
-
-	"fmt"
-
-	"github.com/01-edu/z01"
-)
+import "os"
 
 func main() {
-	argument := os.Args
-	if len(argument) <= 1 || len(argument) == 2 {
-		helpText()
+	args := os.Args[1:]
+	if len(args) == 0 || hasFlag(args, "--help") || hasFlag(args, "-h") {
+		printHelp()
 		return
 	}
-	params := argument[1:]
-	insertText := ""
+
+	insert := ""
 	order := false
+	text := ""
 
-	if isPrefix(params[0], "--insert=") {
-		insertText = params[0][9:]
-	} else if isPrefix(params[0], "-i=") {
-		insertText = params[0][3:]
-	} else if params[0] == "--order" || params[0] == "-o" {
-		order = true
-	} else {
-		helpText()
+	i := 0
+	for i < len(args) {
+		arg := args[i]
+
+		// --order / -o
+		if arg == "--order" || arg == "-o" {
+			order = true
+			i++
+			continue
+		}
+
+		// --insert=xyz   or   -i=xyz
+		if isPrefix(arg, "--insert=") {
+			insert = arg[9:] // everything after "--insert="
+			i++
+			continue
+		}
+		if isPrefix(arg, "-i=") {
+			insert = arg[3:] // everything after "-i="
+			i++
+			continue
+		}
+
+		// --insert xyz   or   -i xyz
+		if arg == "--insert" || arg == "-i" {
+			i++
+			if i < len(args) {
+				insert = args[i]
+				i++
+			}
+			continue
+		}
+
+		// the first non-flag argument is the main text
+		if text == "" {
+			text = arg
+		}
+		i++
 	}
 
-	if insertText != "" {
-		addText(params[1], insertText)
-		return
-	} else {
-		helpText()
+	if text == "" {
+		return // nothing to print → silent exit 0
 	}
 
 	if order {
-		sortList(params[1])
+		text = sortString(text)
+	}
+	if insert != "" {
+		text = text + insert
 	}
 
+	writeString(text)
+	writeString("\n")
 }
 
-func helpText() {
-	helpMsg := `--insert   This flag inserts the string into the string passed as argument.
--i
-		
---order    This flag will behave like a boolean, if it is called it will order the argument.
--o`
-	fmt.Println(helpMsg)
-}
+// ------------------------------------------------------------
+// Helper functions (only rune/byte manipulation – no strings pkg)
 
-func addText(word, insText string) {
-	fmt.Println(word + insText)
-}
-func sortList(params string) {
-	runes := []rune(params)
-	for i := 0; i < len(runes)-1; i++ {
-		for j := 0; j < len(runes)-1-i; j++ {
-			if runes[j] > runes[j+1] {
-				runes[j], runes[j+1] = runes[j+1], runes[j]
-			}
+func hasFlag(args []string, flag string) bool {
+	for _, a := range args {
+		if a == flag {
+			return true
 		}
 	}
-	for _, r := range runes {
-		z01.PrintRune(r)
-	}
+	return false
 }
 
 func isPrefix(s, prefix string) bool {
@@ -77,4 +90,32 @@ func isPrefix(s, prefix string) bool {
 		}
 	}
 	return true
+}
+
+func sortString(s string) string {
+	r := []rune(s)
+	n := len(r)
+	for i := 0; i < n-1; i++ {
+		for j := 0; j < n-1-i; j++ {
+			if r[j] > r[j+1] {
+				r[j], r[j+1] = r[j+1], r[j]
+			}
+		}
+	}
+	return string(r)
+}
+
+func writeString(s string) {
+	os.Stdout.Write([]byte(s))
+}
+
+func printHelp() {
+	help := `--insert
+  -i
+	 This flag inserts the string into the string passed as argument.
+--order
+  -o
+	 This flag will behave like a boolean, if it is called it will order the argument.
+`
+	writeString(help)
 }
