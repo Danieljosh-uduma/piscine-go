@@ -12,8 +12,7 @@ func main() {
 
 	for i, arg := range args {
 		if hasVowel(arg) {
-			mirrored := mirrorVowels(arg)
-			os.Stdout.WriteString(mirrored)
+			os.Stdout.WriteString(mirrorVowels(arg))
 		} else {
 			os.Stdout.WriteString(arg)
 		}
@@ -27,38 +26,36 @@ func main() {
 
 func hasVowel(s string) bool {
 	for _, r := range s {
-		if r == 'a' || r == 'e' || r == 'i' || r == 'o' || r == 'u' ||
-			r == 'A' || r == 'E' || r == 'I' || r == 'O' || r == 'U' {
+		if isVowel(r) {
 			return true
 		}
 	}
 	return false
 }
 
-func mirrorVowels(s string) string {
-	runes := []rune(s)
-	vowels := []rune{}
-	positions := []int{}
-
-	for i, r := range runes {
-		if isVowel(r) {
-			vowels = append(vowels, r)
-			positions = append(positions, i)
-		}
-	}
-
-	for i, j := 0, len(vowels)-1; i < j; i, j = i+1, j-1 {
-		vowels[i], vowels[j] = vowels[j], vowels[i]
-	}
-
-	for i, pos := range positions {
-		runes[pos] = vowels[i]
-	}
-
-	return string(runes)
-}
-
 func isVowel(r rune) bool {
 	return r == 'a' || r == 'e' || r == 'i' || r == 'o' || r == 'u' ||
-		r == 'A' || r == 'E' || r == 'I' || r == 'O' || r == 'U'
+	       r == 'A' || r == 'E' || r == 'I' || r == 'O' || r == 'U'
+}
+
+func mirrorVowels(s string) string {
+	runes := []rune(s)
+	left := 0
+	right := len(runes) - 1
+
+	for left < right {
+		for left < right && !isVowel(runes[left]) {
+			left++
+		}
+		for left < right && !isVowel(runes[right]) {
+			right--
+		}
+
+		if left < right {
+			runes[left], runes[right] = runes[right], runes[left]
+			left++
+			right--
+		}
+	}
+	return string(runes)
 }
