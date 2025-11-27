@@ -52,7 +52,7 @@ func main() {
 	}
 
 	if text == "" {
-		return 
+		return
 	}
 
 	if order {
