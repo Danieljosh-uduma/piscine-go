@@ -1,61 +1,55 @@
 package main
 
-import "os"
+import (
+	"os"
+
+	"github.com/01-edu/z01"
+)
 
 func main() {
 	args := os.Args[1:]
 
 	if len(args) == 0 {
-		os.Stdout.WriteString("\n")
+		z01.PrintRune('\n')
 		return
 	}
 
+	var allRunes []rune
 	for i, arg := range args {
-		if hasVowel(arg) {
-			os.Stdout.WriteString(mirrorVowels(arg))
-		} else {
-			os.Stdout.WriteString(arg)
+		for _, r := range arg {
+			allRunes = append(allRunes, r)
 		}
-
 		if i < len(args)-1 {
-			os.Stdout.WriteString(" ")
+			allRunes = append(allRunes, ' ')
 		}
 	}
-	os.Stdout.WriteString("\n")
-}
 
-func hasVowel(s string) bool {
-	for _, r := range s {
+	vowels := []rune{}
+	for _, r := range allRunes {
 		if isVowel(r) {
-			return true
+			vowels = append(vowels, r)
 		}
 	}
-	return false
+
+	for i, j := 0, len(vowels)-1; i < j; i, j = i+1, j-1 {
+		vowels[i], vowels[j] = vowels[j], vowels[i]
+	}
+
+	vowelIndex := 0
+	for i, r := range allRunes {
+		if isVowel(r) {
+			allRunes[i] = vowels[vowelIndex]
+			vowelIndex++
+		}
+	}
+
+	for _, r := range allRunes {
+		z01.PrintRune(r)
+	}
+	z01.PrintRune('\n')
 }
 
 func isVowel(r rune) bool {
 	return r == 'a' || r == 'e' || r == 'i' || r == 'o' || r == 'u' ||
-	       r == 'A' || r == 'E' || r == 'I' || r == 'O' || r == 'U'
-}
-
-func mirrorVowels(s string) string {
-	runes := []rune(s)
-	left := 0
-	right := len(runes) - 1
-
-	for left < right {
-		for left < right && !isVowel(runes[left]) {
-			left++
-		}
-		for left < right && !isVowel(runes[right]) {
-			right--
-		}
-
-		if left < right {
-			runes[left], runes[right] = runes[right], runes[left]
-			left++
-			right--
-		}
-	}
-	return string(runes)
+		r == 'A' || r == 'E' || r == 'I' || r == 'O' || r == 'U'
 }
