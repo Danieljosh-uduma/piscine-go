@@ -23,7 +23,7 @@ func main() {
 				break
 			}
 		}
-		return
+		os.Exit(1)
 	}
 
 	// One or more files
@@ -43,7 +43,7 @@ func main() {
 			for _, r := range ": No such file or directory\n" {
 				z01.PrintRune(r)
 			}
-			continue
+			os.Exit(1)
 		}
 
 		// Read and print file content
