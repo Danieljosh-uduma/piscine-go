@@ -9,55 +9,60 @@ import (
 func main() {
 	args := os.Args[1:]
 
-	// ---------- no arguments → read from stdin ----------
+	// No arguments → read stdin until EOF
 	if len(args) == 0 {
+		buf := make([]byte, 1024)
 		for {
-			var buf [4096]byte
-			n, err := os.Stdin.Read(buf[:])
+			n, err := os.Stdin.Read(buf)
 			if n > 0 {
 				for i := 0; i < n; i++ {
 					z01.PrintRune(rune(buf[i]))
 				}
 			}
-			if err != nil { // includes io.EOF
-				break
+			if err != nil {
+				return
 			}
 		}
 		return
 	}
 
-	// ---------- one or more files ----------
-	for i, name := range args {
-		// separate files with a newline (but never before the first file)
+	// At least one file
+	for i := 0; i < len(args); i++ {
+		filename := args[i]
+
+		// Print newline BEFORE every file except the very first one
 		if i > 0 {
 			z01.PrintRune('\n')
 		}
 
-		f, err := os.Open(name)
+		file, err := os.Open(filename)
 		if err != nil {
-			// error message with only z01.PrintRune
-			for _, r := range name {
+			// Print error with z01 only
+			for _, r := range filename {
 				z01.PrintRune(r)
 			}
-			for _, r := range ": No such file or directory\n" {
+			z01.PrintRune(':')
+			z01.PrintRune(' ')
+			for _, r := range "No such file or directory" {
 				z01.PrintRune(r)
 			}
+			z01.PrintRune('\n')
 			continue
 		}
 
-		// copy file content
+		// Read and print file content
+		buf := make([]byte, 1024)
 		for {
-			var buf [4096]byte
-			n, err := f.Read(buf[:])
+			n, err := file.Read(buf)
 			if n > 0 {
 				for j := 0; j < n; j++ {
 					z01.PrintRune(rune(buf[j]))
 				}
 			}
-			if err != nil { // includes io.EOF
+			if err != nil {
 				break
 			}
 		}
-		f.Close()
+		file.Close()
 	}
 }
