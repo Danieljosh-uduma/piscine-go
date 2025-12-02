@@ -19,19 +19,12 @@ func main() {
 
 	setPoint(points)
 
-	z01.PrintRune('x')
-	z01.PrintRune(' ')
-	z01.PrintRune('=')
-	z01.PrintRune(' ')
-	z01.PrintRune('4')
-	z01.PrintRune('2')
-	z01.PrintRune(',')
-	z01.PrintRune(' ')
+	x := points.x
+	y := points.y
 
-	z01.PrintRune('y')
-	z01.PrintRune(' ')
-	z01.PrintRune('=')
-	z01.PrintRune(' ')
-	z01.PrintRune('2')
-	z01.PrintRune('1')
+	str := "x = " + (string)((rune)(x/10)+'0')+(string)((rune)(x%10+'0'))+", y = "+(string)((rune)(y/10)+'0')+(string)((rune)(y%10+'0'))
+
+	for _, r := range str {
+		z01.PrintRune(r)
+	}
 }
