@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"io"
 	"os"
 )
 
@@ -15,17 +14,5 @@ func main() {
 		return
 	}
 
-	file, err := os.Open(os.Args[1])
-	if err != nil {
-		fmt.Println(err)
-		return
-	}
-
-	data, err := io.ReadAll(file)
-	if err != nil {
-		fmt.Println(err)
-		return
-	}
-
-	fmt.Println(string(data))
+	fmt.Println("Almost there!!")
 }
