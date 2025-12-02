@@ -14,26 +14,40 @@ func setPoint(ptr *point) {
 	ptr.y = 21
 }
 
+func printInt(n int) {
+	if n == 0 {
+		z01.PrintRune('0')
+		return
+	}
+	if n < 0 {
+		z01.PrintRune('-')
+		n = -n
+	}
+	var digits []rune
+	for n > 0 {
+		digits = append(digits, rune('0'+n%10))
+		n /= 10
+	}
+	for i := len(digits) - 1; i >= 0; i-- {
+		z01.PrintRune(digits[i])
+	}
+}
+
 func main() {
 	points := &point{}
 
 	setPoint(points)
 
-	// fmt.Printf("x = %d, y = %d\n",points.x, points.y)
 	z01.PrintRune('x')
 	z01.PrintRune(' ')
 	z01.PrintRune('=')
 	z01.PrintRune(' ')
-	z01.PrintRune('4')
-	z01.PrintRune('2')
-
+	printInt(points.x)
 	z01.PrintRune(',')
 
 	z01.PrintRune('y')
 	z01.PrintRune(' ')
 	z01.PrintRune('=')
 	z01.PrintRune(' ')
-	z01.PrintRune('2')
-	z01.PrintRune('1')
-
+	printInt(points.y)
 }
