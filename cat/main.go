@@ -2,23 +2,31 @@ package main
 
 import (
 	"bufio"
-	"github.com/01-edu/z01"
 	"io"
 	"os"
+
+	"github.com/01-edu/z01"
 )
 
 func printString(s string) {
 	for _, r := range s {
-		z01.PrintRune(r)
+		err := z01.PrintRune(r)
+		if err != nil {
+			return
+		}
 	}
 }
 
 func main() {
 	args := os.Args[1:]
+
 	if len(args) == 0 {
 		reader := bufio.NewReader(os.Stdin)
 		for {
-			r, _, err := reader.ReadRune()
+			line, err := reader.ReadString('\n')
+			if line != "" {
+				printString(line)
+			}
 			if err == io.EOF {
 				break
 			}
@@ -26,19 +34,23 @@ func main() {
 				printString("ERROR: " + err.Error() + "\n")
 				os.Exit(1)
 			}
-			z01.PrintRune(r)
 		}
 		return
 	}
-	for _, fileName := range args {
-		file, err := os.Open(fileName)
+
+	for _, filename := range args {
+		file, err := os.Open(filename)
 		if err != nil {
 			printString("ERROR: " + err.Error() + "\n")
 			os.Exit(1)
 		}
+
 		reader := bufio.NewReader(file)
 		for {
-			r, _, err := reader.ReadRune()
+			line, err := reader.ReadString('\n')
+			if line != "" {
+				printString(line)
+			}
 			if err == io.EOF {
 				break
 			}
@@ -47,7 +59,6 @@ func main() {
 				file.Close()
 				os.Exit(1)
 			}
-			z01.PrintRune(r)
 		}
 		file.Close()
 	}
