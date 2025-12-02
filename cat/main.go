@@ -23,7 +23,6 @@ func main() {
 				return
 			}
 		}
-		return
 	}
 
 	// At least one file
