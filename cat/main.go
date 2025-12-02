@@ -27,11 +27,11 @@ func main() {
 	}
 
 	// One or more files
-	for i, filename := range args {
+	for _, filename := range args {
 		// Print newline between files (but NEVER before the first one)
-		if i > 0 {
-			z01.PrintRune('\n')
-		}
+		// if i > 0 {
+		// 	z01.PrintRune('\n')
+		// }
 
 		// Try to open file
 		file, err := os.Open(filename)
@@ -52,6 +52,9 @@ func main() {
 			n, err := file.Read(buf)
 			if n > 0 {
 				for j := 0; j < n; j++ {
+					// if rune(buf[j]) == '\n' {
+					// 	continue
+					// }
 					z01.PrintRune(rune(buf[j]))
 				}
 			}
