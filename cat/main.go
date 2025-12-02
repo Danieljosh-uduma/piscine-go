@@ -9,9 +9,10 @@ import (
 func main() {
 	args := os.Args[1:]
 
-	// No arguments → read stdin until EOF
+	// No arguments → read from stdin forever (or until EOF)
 	if len(args) == 0 {
 		buf := make([]byte, 1024)
+		// any size works
 		for {
 			n, err := os.Stdin.Read(buf)
 			if n > 0 {
@@ -20,36 +21,31 @@ func main() {
 				}
 			}
 			if err != nil {
-				return
+				break
 			}
 		}
+		return
 	}
 
-	// At least one file
-	for i := 0; i < len(args); i++ {
-		filename := args[i]
-
-		// Print newline BEFORE every file except the very first one
+	// One or more files
+	for i, filename := range args {
 		if i > 0 {
-			z01.PrintRune('\n')
+			z01.PrintRune('\n') // newline between files, never before first
 		}
 
 		file, err := os.Open(filename)
 		if err != nil {
-			// Print error with z01 only
-			for _, r := range filename {
-				z01.PrintRune(r)
+			// Exact error message expected by the tester
+			for _, c := range filename {
+				z01.PrintRune(c)
 			}
-			z01.PrintRune(':')
-			z01.PrintRune(' ')
-			for _, r := range "No such file or directory" {
-				z01.PrintRune(r)
+			for _, c := range ": No such file or directory\n" {
+				z01.PrintRune(c)
 			}
-			z01.PrintRune('\n')
 			continue
 		}
 
-		// Read and print file content
+		// Print file content
 		buf := make([]byte, 1024)
 		for {
 			n, err := file.Read(buf)
