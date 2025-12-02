@@ -2,6 +2,7 @@ package main
 
 import (
 	"github.com/01-edu/z01"
+	"fmt"
 )
 
 type point struct {
@@ -23,4 +24,5 @@ func main() {
 	for _, r := range str {
 		z01.PrintRune(r)
 	}
+	fmt.Println(str)
 }
