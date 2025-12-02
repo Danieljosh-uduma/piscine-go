@@ -16,14 +16,10 @@ func setPoint(ptr *point) {
 
 func main() {
 	points := &point{}
-
 	setPoint(points)
-
 	x := points.x
 	y := points.y
-
-	str := "x = " + (string)((rune)(x/10)+'0')+(string)((rune)(x%10+'0'))+", y = "+(string)((rune)(y/10)+'0')+(string)((rune)(y%10+'0'))
-
+	str := "x=" + (string)((rune)(x/10)+'0')+(string)((rune)(x%10+'0'))+",y="+(string)((rune)(y/10)+'0')+(string)((rune)(y%10+'0'))
 	for _, r := range str {
 		z01.PrintRune(r)
 	}
