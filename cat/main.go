@@ -1,66 +1,59 @@
 package main
 
 import (
-	"os"
-
+	"bufio"
 	"github.com/01-edu/z01"
+	"io"
+	"os"
 )
+
+// printString prints a string rune by rune using z01.PrintRune
+func printString(s string) {
+	for _, r := range s {
+		z01.PrintRune(r)
+	}
+}
 
 func main() {
 	args := os.Args[1:]
 
-	// No arguments → read from stdin
+	// No arguments: read from stdin
 	if len(args) == 0 {
-		buf := make([]byte, 1024)
+		reader := bufio.NewReader(os.Stdin)
 		for {
-			n, err := os.Stdin.Read(buf)
-			if n > 0 {
-				for i := 0; i < n; i++ {
-					z01.PrintRune(rune(buf[i]))
-				}
-			}
-			if err != nil {
+			r, _, err := reader.ReadRune()
+			if err == io.EOF {
 				break
 			}
+			if err != nil {
+				printString("ERROR: " + err.Error() + "\n")
+				os.Exit(1)
+			}
+			z01.PrintRune(r)
 		}
-		os.Exit(1)
+		return
 	}
 
-	// One or more files
-	for _, filename := range args {
-		// Print newline between files (but NEVER before the first one)
-		// if i > 0 {
-		// 	z01.PrintRune('\n')
-		// }
-
-		// Try to open file
-		file, err := os.Open(filename)
+	// If file(s) provided
+	for _, fileName := range args {
+		file, err := os.Open(fileName)
 		if err != nil {
-			// Print error exactly as expected by the tester
-			for _, r := range filename {
-				z01.PrintRune(r)
-			}
-			for _, r := range ": No such file or directory\n" {
-				z01.PrintRune(r)
-			}
+			printString("ERROR: " + err.Error() + "\n")
 			os.Exit(1)
 		}
 
-		// Read and print file content
-		buf := make([]byte, 1024)
+		reader := bufio.NewReader(file)
 		for {
-			n, err := file.Read(buf)
-			if n > 0 {
-				for j := 0; j < n; j++ {
-					// if rune(buf[j]) == '\n' {
-					// 	continue
-					// }
-					z01.PrintRune(rune(buf[j]))
-				}
-			}
-			if err != nil {
+			r, _, err := reader.ReadRune()
+			if err == io.EOF {
 				break
 			}
+			if err != nil {
+				printString("ERROR: " + err.Error() + "\n")
+				file.Close()
+				os.Exit(1)
+			}
+			z01.PrintRune(r)
 		}
 		file.Close()
 	}
