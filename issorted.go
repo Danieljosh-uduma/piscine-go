@@ -6,11 +6,11 @@ func IsSorted(f func(a, b int) int, a []int) bool {
 	}
 	asc := true
 	desc := true
-	for i := 1; i < len(a); i++ {
-		if f(a[i-1], a[i]) < 0 {
+	for i := 0; i < len(a)-1; i++ {
+		if f(a[i], a[i+1]) > 0 {
 			asc = false
 		}
-		if f(a[i-1], a[i]) > 0 {
+		if f(a[i], a[i+1]) < 0 {
 			desc = true
 		}
 	}
