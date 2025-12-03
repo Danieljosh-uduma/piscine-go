@@ -11,7 +11,7 @@ func IsSorted(f func(a, b int) int, a []int) bool {
 			asc = false
 		}
 		if f(a[i], a[i+1]) < 0 {
-			desc = true
+			desc = false
 		}
 	}
 	return asc || desc
