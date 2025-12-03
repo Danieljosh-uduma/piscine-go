@@ -1,11 +1,11 @@
 package piscine
 
 func Any(f func(string) bool, a []string) bool {
+	var result bool
 	for _, r := range a {
-		for _, s := range r {
-			if s >= '0' || s <= '9' {
-				return true
-			}
+		result = f(r)
+		if result {
+			return result
 		}
 	}
 	return false
