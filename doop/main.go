@@ -1,9 +1,12 @@
 package main
 
 import (
-	"fmt"
 	"os"
-	"strconv"
+)
+
+const (
+	MaxInt64 = 1<<63 - 1
+	MinInt64 = -1 << 63
 )
 
 func main() {
@@ -15,11 +18,9 @@ func main() {
 	op := os.Args[2]
 	bStr := os.Args[3]
 
-	a, err1 := strconv.ParseInt(aStr, 10, 64)
-	b, err2 := strconv.ParseInt(bStr, 10, 64)
-
-	// Invalid operands → print nothing
-	if err1 != nil || err2 != nil {
+	a, okA := parseInt64(aStr)
+	b, okB := parseInt64(bStr)
+	if !okA || !okB {
 		return
 	}
 
@@ -35,13 +36,13 @@ func main() {
 		result, overflow = mul64(a, b)
 	case "/":
 		if b == 0 {
-			fmt.Println("No division by 0")
+			writeStr("No division by 0\n")
 			return
 		}
 		result = a / b
 	case "%":
 		if b == 0 {
-			fmt.Println("No modulo by 0")
+			writeStr("No modulo by 0\n")
 			return
 		}
 		result = a % b
@@ -53,37 +54,99 @@ func main() {
 		return
 	}
 
-	fmt.Println(result)
+	writeInt(result)
+	writeStr("\n")
 }
 
-// Safe int64 addition
+func writeStr(s string) {
+	os.Stdout.Write([]byte(s))
+}
+
+func writeInt(n int64) {
+	if n == 0 {
+		writeStr("0")
+		return
+	}
+
+	if n < 0 {
+		writeStr("-")
+		n = -n
+	}
+
+	var buf [20]byte
+	i := len(buf)
+
+	for n > 0 {
+		i--
+		buf[i] = byte('0' + n%10)
+		n /= 10
+	}
+
+	os.Stdout.Write(buf[i:])
+}
+
+func parseInt64(s string) (int64, bool) {
+	if len(s) == 0 {
+		return 0, false
+	}
+
+	sign := int64(1)
+	i := 0
+
+	if s[0] == '-' {
+		sign = -1
+		i++
+	} else if s[0] == '+' {
+		i++
+	}
+
+	var n int64 = 0
+
+	for ; i < len(s); i++ {
+		c := s[i]
+		if c < '0' || c > '9' {
+			return 0, false
+		}
+		d := int64(c - '0')
+
+		// overflow check
+		if sign == 1 {
+			if n > (MaxInt64-d)/10 {
+				return 0, false
+			}
+		} else {
+			if -n < (MinInt64+d)/10 {
+				return 0, false
+			}
+		}
+
+		n = n*10 + d
+	}
+
+	return sign * n, true
+}
+
 func add64(a, b int64) (int64, bool) {
-	if (b > 0 && a > (1<<63-1)-b) || (b < 0 && a < (-1<<63)-b) {
+	if (b > 0 && a > MaxInt64-b) || (b < 0 && a < MinInt64-b) {
 		return 0, true
 	}
 	return a + b, false
 }
 
-// Safe int64 subtraction
 func sub64(a, b int64) (int64, bool) {
-	if (b < 0 && a > (1<<63-1)+b) || (b > 0 && a < (-1<<63)+b) {
+	if (b < 0 && a > MaxInt64+b) || (b > 0 && a < MinInt64+b) {
 		return 0, true
 	}
 	return a - b, false
 }
 
-// Safe int64 multiplication
 func mul64(a, b int64) (int64, bool) {
-	// Avoid division-by-zero trick when a or b is zero
 	if a == 0 || b == 0 {
 		return 0, false
 	}
-
-	// Overflow check: result / b must equal a
-	result := a * b
-	if result/b != a {
+	res := a * b
+	if res/b != a {
 		return 0, true
 	}
-
-	return result, false
+	return res, false
 }
