@@ -7,10 +7,10 @@ func IsSorted(f func(a, b int) int, a []int) bool {
 	asc := true
 	desc := true
 	for i := 1; i < len(a); i++ {
-		if f(a[i-1], a[i]) > 0 {
+		if f(a[i-1], a[i]) < 0 {
 			asc = false
 		}
-		if f(a[i-1], a[i]) < 0 {
+		if f(a[i-1], a[i]) > 0 {
 			desc = true
 		}
 	}
