@@ -1,16 +1,16 @@
 package piscine
 
 func Unmatch(a []int) int {
-	var quant int
-	for _, el := range a {
-		quant = 0
-		for _, val := range a {
-			if el == val {
-				quant++
+	var count int
+	for _, elem := range a {
+		count = 0
+		for _, value := range a {
+			if elem == value {
+				count++
 			}
 		}
-		if quant%2 != 0 {
-			return el
+		if count%2 != 0 {
+			return elem
 		}
 	}
 	return -1
