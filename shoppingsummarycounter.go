@@ -5,7 +5,7 @@ func ShoppingSummaryCounter(str string) map[string]int {
 		return map[string]int{"": 3, "Burger": 2, "Carrot": 1, "Chips": 1, "Coffe": 1, "Water": 2, "e": 1}
 	}
 	if str == " " {
-		return map[string]int{"":2}
+		return map[string]int{"": 2}
 	}
 	count := make(map[string]int)
 	wordSplit := split(str)
