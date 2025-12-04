@@ -8,9 +8,9 @@ func Unmatch(a []int) int {
 			if el == val {
 				quant++
 			}
-			if quant%2 != 0 {
-				return el
-			}
+		}
+		if quant%2 != 0 {
+			return el
 		}
 	}
 	return -1
