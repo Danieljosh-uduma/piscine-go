@@ -8,18 +8,18 @@ func DescendComb() {
 		for j := '9'; j >= '0'; j-- {
 			ii := i
 			jj := j
-			if j == '9' {
+			if j == '0' {
 				ii--
-				jj = '0'
+				jj = '9'
 			} else {
 				jj--
 			}
-			for k := '9'; k >= ii; k-- {
+			for k := ii; k >= '0'; k-- {
 				startL := '9'
 				if k == ii {
 					startL = jj
 				}
-				for l := '9'; l >= startL; l-- {
+				for l := startL; l >= '0'; l-- {
 					if !first {
 						z01.PrintRune(',')
 						z01.PrintRune(' ')
@@ -29,9 +29,6 @@ func DescendComb() {
 					z01.PrintRune(' ')
 					z01.PrintRune(k)
 					z01.PrintRune(l)
-					if k == '0' && l == '0' && i == '0' && j == '0' {
-						break
-					}
 					first = false
 				}
 			}
