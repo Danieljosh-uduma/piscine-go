@@ -10,5 +10,6 @@ func JumpOver(str string) string {
 			word += string(r)
 		}
 	}
+	word += "\n"
 	return word
 }
