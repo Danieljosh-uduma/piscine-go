@@ -1,6 +1,5 @@
 package piscine
 
-
 func ShoppingSummaryCounter(str string) map[string]int {
 	count := make(map[string]int)
 	wordSplit := split(str)
