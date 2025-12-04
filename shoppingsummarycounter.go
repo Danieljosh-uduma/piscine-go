@@ -1,11 +1,9 @@
 package piscine
 
-import "fmt"
 
 func ShoppingSummaryCounter(str string) map[string]int {
 	count := make(map[string]int)
 	wordSplit := split(str)
-	fmt.Println(wordSplit)
 
 	for _, r := range wordSplit {
 		count[r]++
