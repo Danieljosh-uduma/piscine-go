@@ -1,20 +1,16 @@
 package piscine
 
 func RockAndRoll(n int) string {
-	value := ""
-	if n < 0 {
-		value = "error: number is negative"
-	}
-	if n%2 != 0 && n%3 != 0 {
-		value = "error: non divisible"
+	if n  < 0  {
+		return "error: number is negative\n"
 	}
 	if n%2 == 0 {
-		value = "rock"
+		return "rock\n"
 	} else if n%3 == 0 {
-		value = "roll"
+		return "roll"
 	} else if n%2 == 0 && n%3 == 0 {
-		value = "rock and roll"
+		return "rock and roll\n"
 	}
 
-	return value + "\n"
+	return "error: non divisible\n"
 }
