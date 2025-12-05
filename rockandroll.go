@@ -11,7 +11,7 @@ func RockAndRoll(n int) string {
 	if n%2 == 0 {
 		value = "rock"
 	} else if n%3 == 0 {
-		value = "rool"
+		value = "roll"
 	} else if n%2 == 0 && n%3 == 0 {
 		value = "rock and roll"
 	}
