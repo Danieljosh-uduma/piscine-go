@@ -15,6 +15,7 @@ func main() {
 	for _, r := range args {
 		if r == "01" || r == "galaxy" || r == "galaxy 01" {
 			fmt.Println("Alert!!!")
+			break
 		}
 	}
 }
