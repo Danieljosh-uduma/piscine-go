@@ -10,5 +10,5 @@ func ListSize(l *List) int {
 		current = current.Next
 	}
 
-	return count + 1
+	return count
 }
