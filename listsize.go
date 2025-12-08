@@ -1,7 +1,7 @@
 package piscine
 
 func ListSize(l *List) int {
-	count := 1
+	count := 0
 
 	current := l.Head
 
@@ -10,5 +10,5 @@ func ListSize(l *List) int {
 		current = current.Next
 	}
 
-	return count
+	return count + 1
 }
