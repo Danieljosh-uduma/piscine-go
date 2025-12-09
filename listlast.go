@@ -1,5 +1,15 @@
 package piscine
 
 func ListLast(l *List) interface{} {
-	return l.Tail.Data
+	if l.Head == nil {
+		return nil
+	}
+
+	current := l.Head
+
+	for current.Next != nil {
+		current = current.Next
+	}
+
+	return current.Data
 }
