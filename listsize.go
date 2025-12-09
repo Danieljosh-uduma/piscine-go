@@ -1,14 +1,11 @@
 package piscine
 
 func ListSize(l *List) int {
-	count := 1
-
-	current := l.Head
-
-	for current.Next != nil {
+	count := 0
+	node := l.Head
+	for node.Next != nil {
 		count++
-		current = current.Next
+		node = node.Next
 	}
-
 	return count
 }
