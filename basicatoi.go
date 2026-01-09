@@ -1,7 +1,5 @@
 package piscine
 
-// import "fmt"
-
 func BasicAtoi(s string) int {
 	digits := []rune(s)
 	number := 0
